@@ -1,0 +1,62 @@
+# config/settings.yaml
+# AI Referee Decision System - Configuration
+# Edit these values to match your setup
+
+model:
+  weights: "models/best.pt"          # Path to your trained YOLOv8 weights
+  # For quick testing WITHOUT training, use the pretrained COCO model:
+  # weights: "yolov8n.pt"
+  confidence_threshold: 0.45         # Detections below this score are ignored
+  iou_threshold: 0.45                # Overlap threshold for NMS (non-max suppression)
+  input_size: 640                    # YOLOv8 input resolution (don't change unless retraining)
+
+  # Class IDs - must match your dataset's label order
+  class_ids:
+    ball: 0
+    player: 1
+    referee: 2
+    goalkeeper: 3
+
+tracking:
+  tracker: "bytetrack"               # Options: "bytetrack" or "botsort"
+  track_high_thresh: 0.5
+  track_low_thresh: 0.1
+  new_track_thresh: 0.6
+  track_buffer: 30                   # Frames to keep a track alive when object disappears
+  match_thresh: 0.8
+
+field:
+  # Define your football field boundaries in pixel coordinates
+  # These should be set after looking at your video frame
+  # Use the calibration tool in notebooks/calibrate_field.ipynb
+  width_px: 1280                     # Frame width
+  height_px: 720                     # Frame height
+
+  # Goal line X-coordinates (vertical lines on left and right ends)
+  left_goal_x: 95                    # X-pixel of the left goal line
+  right_goal_x: 1185                 # X-pixel of the right goal line
+
+  # Goal post Y-coordinates (defines height of goal)
+  goal_top_y: 290                    # Y-pixel of the top of the goal
+  goal_bottom_y: 430                 # Y-pixel of the bottom of the goal
+
+  # Field boundary (where "OUT" is declared)
+  field_margin: 30                   # Pixels of tolerance before OUT is called
+
+decisions:
+  goal_confirmation_frames: 5        # Ball must be past line for N frames to confirm GOAL
+  out_confirmation_frames: 3         # Ball must be out for N frames to confirm OUT
+  min_ball_confidence: 0.40          # Minimum confidence to use ball position for decisions
+
+output:
+  draw_bboxes: true
+  draw_tracks: true                  # Draw player tracking trails
+  draw_field_lines: true             # Overlay goal lines and field boundaries
+  draw_decisions: true               # Show GOAL/OUT overlays
+  track_trail_length: 25             # How many past positions to draw for ball trajectory
+  save_decision_clips: true          # Save short clips when a decision is made
+  clip_duration_secs: 3              # Duration of decision clips
+
+video:
+  output_fps: 25
+  output_codec: "mp4v"

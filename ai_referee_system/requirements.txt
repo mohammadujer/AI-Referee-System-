@@ -1,0 +1,29 @@
+# AI Referee Decision System - Requirements
+# Install with: pip install -r requirements.txt
+
+# Core Deep Learning & Detection
+ultralytics>=8.0.0         # YOLOv8
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Tracking
+supervision>=0.18.0        # ByteTrack wrapper (used by ultralytics)
+# If you want DeepSORT instead: deep-sort-realtime>=1.3.2
+
+# Video & Image Processing
+opencv-python>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# Web Interface
+streamlit>=1.28.0
+
+# Utilities
+scipy>=1.11.0
+matplotlib>=3.7.0
+pandas>=2.0.0
+tqdm>=4.65.0
+pyyaml>=6.0
+
+# Notebook (for Google Colab)
+ipywidgets>=8.0.0

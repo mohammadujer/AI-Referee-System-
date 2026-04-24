@@ -1,0 +1,40 @@
+decisions:
+  goal_confirmation_frames: 5
+  min_ball_confidence: 0.4
+  out_confirmation_frames: 3
+field:
+  field_margin: 30
+  goal_bottom_y: 430
+  goal_top_y: 290
+  height_px: 720
+  left_goal_x: 95
+  right_goal_x: 1185
+  width_px: 1280
+model:
+  class_ids:
+    ball: 0
+    goalkeeper: 3
+    player: 1
+    referee: 2
+  confidence_threshold: 0.45
+  input_size: 640
+  iou_threshold: 0.45
+  weights: yolov8n.pt
+output:
+  clip_duration_secs: 3
+  draw_bboxes: true
+  draw_decisions: true
+  draw_field_lines: true
+  draw_tracks: true
+  save_decision_clips: true
+  track_trail_length: 25
+tracking:
+  match_thresh: 0.8
+  new_track_thresh: 0.6
+  track_buffer: 30
+  track_high_thresh: 0.5
+  track_low_thresh: 0.1
+  tracker: bytetrack
+video:
+  output_codec: mp4v
+  output_fps: 25

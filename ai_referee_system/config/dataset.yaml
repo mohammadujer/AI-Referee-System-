@@ -1,0 +1,53 @@
+# config/dataset.yaml
+# YOLOv8 Dataset Configuration
+# This file tells YOLOv8 where your data is and what classes to detect.
+# Place this file in the config/ folder and point to it during training.
+
+# ------ PATHS ------
+# Absolute path to the dataset root folder.
+# In Google Colab this will look like: /content/football_dataset
+path: /path/to/your/football_dataset  # <-- CHANGE THIS
+
+train: images/train   # Relative to 'path'
+val:   images/val     # Relative to 'path'
+test:  images/test    # Optional
+
+# ------ CLASSES ------
+# Number of classes and their names.
+# The ORDER matters - class 0 is "ball", class 1 is "player", etc.
+# This must match your annotation files exactly.
+nc: 4
+
+names:
+  0: ball
+  1: player
+  2: referee
+  3: goalkeeper
+
+# ------ DATASET FOLDER STRUCTURE ------
+# Your dataset folder should look like this:
+#
+# football_dataset/
+# ├── images/
+# │   ├── train/
+# │   │   ├── frame_001.jpg
+# │   │   ├── frame_002.jpg
+# │   │   └── ...
+# │   ├── val/
+# │   │   └── ...
+# │   └── test/
+# │       └── ...
+# └── labels/
+#     ├── train/
+#     │   ├── frame_001.txt   ← One .txt per image, same filename
+#     │   ├── frame_002.txt
+#     │   └── ...
+#     ├── val/
+#     │   └── ...
+#     └── test/
+#         └── ...
+#
+# Each .txt label file has one row per object:
+#   class_id  x_center  y_center  width  height
+# All values normalized between 0.0 and 1.0.
+# Example line:  1 0.523 0.481 0.062 0.142   (player at center-ish)
